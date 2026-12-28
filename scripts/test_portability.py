@@ -30,9 +30,9 @@ class PortabilityTests(unittest.TestCase):
             view = build_views.render(bot=True, lite=lite)
             with self.subTest(lite=lite):
                 self.assertEqual(view.count('# 陪一个人做自己的账号'), 1)
-                for phrase in ('感知难度', '没有测量尺度', '已经在做选择',
+                for phrase in ('感知难度', '没有测量尺度', '养成自己的编导',
                                '不能独自证明', '删掉它以后', '谁看到了什么',
-                               '怎么点评', '只要成品时直接交', '不假装永久记得'):
+                               '只对这条有效', '只要成品时直接交', '不假装永久记得'):
                     self.assertIn(phrase, view, msg=phrase)
                 self.assertNotIn('](references/creator-coach.md)', view)
                 self.assertNotIn('最后只问一个', view)
@@ -92,11 +92,25 @@ class PortabilityTests(unittest.TestCase):
                 view = (build_views.ROOT / name).read_text(encoding='utf-8')
                 section = view.split('## 柳爷的思考与表达')[1].split('### 从一个案例提炼')[0]
                 lines = [line[2:] for line in section.splitlines() if line.startswith('> ')]
+                additions = (
+                    "做完往商品详情页上一放，哎，你看，这就是代码视频的好处，它能把文字和实拍展示不出来的东西，直观地甩到你面前，让你秒懂。",
+                    "要把这些细节全实拍出来，可得花不少钱。那可用代码能做到什么程度呢？咱们来看一下。",
+                )
+                for anchor, extra in zip(("差的那一截给我标红。", "黑糖怎么挂杯。"), additions):
+                    idx = next(i for i, line in enumerate(lines) if line.endswith(anchor))
+                    self.assertEqual(lines.pop(idx + 1), extra)
                 self.assertEqual(len(lines), 37)
                 self.assertEqual(hashlib.sha256('\n'.join(lines).encode('utf-8')).hexdigest(),
                                  expected, 'Check quoted wording and order against reviewed originals')
                 self.assertIn('只索取公式原文时，单独给出公式，不附说明。', section)
                 self.assertIn('解释或应用公式时要说明它只是思考提示', section)
+
+    def test_lite_standalone_and_selection(self):
+        view = build_views.render(bot=True, lite=True)
+        self.assertLess(len(view), 8000)
+        self.assertNotIn('完整版 Bot 文件 liuye-bot-prompt.md 中有该章节', view)
+        for phrase in ('没有贴切的就不引', '不硬套原故事', '只要作品时不附档案', '换对话可由本人贴回'):
+            self.assertIn(phrase, view, msg=phrase)
 
     def test_windows_links_match_published_views(self):
         expected = (build_views.ROOT / 'docs/formulas.md').read_text(encoding='utf-8')

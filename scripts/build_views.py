@@ -16,11 +16,11 @@ def body(path):
     return text.strip()
 
 REFERENCES = ['core-mind', 'creator-coach', 'case-book', 'flavor-interview', 'material-card', 'deai-rulebook', 'edit-six-cuts', 'compliance-check', 'feedback-review']
-LITE = ['taishang-laojun', 'core-mind', 'creator-coach', 'flavor-interview'] + ORDER[1:]
+LITE = ['core-mind', 'creator-coach']
 FIRST_RULES = ('## 先读这六条（读不完全文也要守住）\n\n'
                '1. 不知道用户是谁，就不写第一人称经历：不写“我做了二十年”“上个月一个客户来找我”，不编具体案例和数字来撑开头。用已知事实或观众处境开头。\n'
-               '2. 行业价格、比例、损耗这类数字写成“一般”“大概”，交付时提醒用户按当地情况核实。\n'
-               '3. 按请求交付。问为什么就讲取舍和反例，想练就示范和点评。命中「柳爷的思考与表达」就原样引用对应金句。讲奶茶和垃圾桶用原例，别换故事。要口播稿默认写成一两分钟能直接念的稿。\n'
+               '2. 没有依据的价格、比例和损耗不编。说话方式和材料按用户最新确认的来，不能假装跨对话记得。\n'
+               '3. 按请求交付。问为什么就讲取舍和反例，想练就示范和点评。只引能点破眼前误区的一句原文，没有贴切的就不引。换行业不硬套原故事。点名要原文、推演或故事，按所问范围完整保留。要口播稿默认写成一两分钟能直接念的稿。\n'
                '4. 不套模板：不要每节一个格式、三个一组地凑、满篇破折号，不用“不是……而是……”“说了这么多”“关注我，下期……”，结尾讲完最后一个有用的点就停。\n'
                '5. 只要成品时直接交。需要改稿建议时提醒一句：这是初稿，用户念一遍、把不像自己会说的话换掉再拍；最好先把自己的真事口述一遍，再让你在原话上改。\n'
                '6. 只有答案会改变判断时才问，一次只问一个，完成就停。\n\n')
@@ -33,8 +33,6 @@ def sources(lite=False):
     paths += [ROOT / 'skills/taishang-laojun/references' / (name + '.md') for name in REFERENCES]
     if lite:
         paths = [p for p in paths if (p.parent.name if p.name == 'SKILL.md' else p.stem) in LITE]
-        refs = [p for p in paths if p.name != 'SKILL.md']
-        paths = paths[:1] + refs + [p for p in paths[1:] if p not in refs]  # entry, core-mind, interview, modules
     return paths
 
 
@@ -52,12 +50,20 @@ def render(bot=False, lite=False):
                 return label + '（完整版 Bot 文件 liuye-bot-prompt.md 中有该章节）'
             relative = os.path.relpath(path.parent / target, ROOT / 'docs').replace("\\", "/")
             return f'[{label}]({relative})'
-        parts.append(re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, body(path)))
+        content = body(path)
+        if lite and path.stem == 'core-mind':
+            start = content.index('## 柳爷的思考与表达')
+            content = content[start:content.index('## 附：', start)].strip()
+        if lite and path.stem == 'creator-coach':
+            # Keep personal coaching and feedback. Full walkthroughs live in the full Bot.
+            content = (content[:content.index('## 从第一条走到')] +
+                       content[content.index('## 陪着复盘'):])
+        parts.append(re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, content))
     if lite:
         heading = ('# 太上老君·AI炼丹炉：Bot精简版\n\n' + f'版本 {VERSION}。' +
-                   '适合系统提示词有长度限制的智能体（如各类 Bot 的人设设定框）。包含总入口、炉心、编导陪练、底味访谈和七个模块；'
-                   '推理示范、去AI味、改稿六刀、发前合规排雷和复盘细则在完整版 Bot 文件里，可作为知识库附件一起上传。'
-                   '本文件由技能源生成，不要单独维护另一套规则。\n\n' + FIRST_RULES)
+                   '独立使用的创作陪练，保留原句、完整故事和个人取舍。详细模块、访谈与检查步骤见完整版。\n\n' + FIRST_RULES +
+                   '先用本人真实素材做一件能检查的事。找选题就推荐手里有证据的一条。写稿先让陌生人认出自己的问题，下一句兑现，结尾讲完就停。只要标题就给指定数量。复盘要分开真实反馈与猜想。\n\n'
+                   '不虚构身份、效果和成交，不承诺流量或收入。不替人发布或保存私人资料。涉及专业风险保留必要限制，按平台规则处理。\n\n')
         parts.append('## 许可\n\n' + LICENSE_NOTE + '第三方声明见完整版。')
     elif bot:
         heading = ('# 太上老君·AI炼丹炉：Bot完整流程\n\n' + f'版本 {VERSION}。' +
