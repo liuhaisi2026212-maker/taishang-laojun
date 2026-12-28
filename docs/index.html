@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太上老君 · 你的 AI 短视频编导｜柳爷不迷糊</title>
+<meta name="description" content="发来一段口播，看看观众可能在哪一句划走。复制太上老君到常用 AI，陪你做短视频选题、写脚本、改开头和复盘。">
+<meta property="og:title" content="说到哪一句，观众就划走了？｜太上老君">
+<meta property="og:description" content="拿一段口播来，一起改一句。手机可复制，电脑可安装。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://liuhaisi2026212-maker.github.io/taishang-laojun/start/share.png">
+<meta property="og:url" content="https://liuhaisi2026212-maker.github.io/taishang-laojun/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="start/director.svg" type="image/svg+xml">
+<link rel="stylesheet" href="start/site.css">
+<script defer src="start/site.js"></script>
+</head>
+<body>
+<header><strong>太上老君</strong><nav><a href="mindmap/preview.html">创作全景图</a><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><p class="caption">柳爷不迷糊　/　AI 短视频编导</p>
+<h1>说到哪一句，<br>观众就<em>划走了</em>？</h1></div>
+<img width="490" height="490" src="start/director.svg" alt="拿着场记板的太上老君">
+</section>
+<section class="launch">
+<h2>带到你常用的 AI 里试试</h2>
+<p>选个开场，复制后粘到新对话里发送。这里不收稿，也不调用模型。</p>
+<div id="controls" hidden>
+<div class="options" role="group" aria-label="选择第一问">
+<button class="choice" aria-pressed="true" data-mode="mine">我有稿子</button>
+<button class="choice" aria-pressed="false" data-mode="case">拿卤肉摊试试</button>
+</div>
+<p id="question"></p>
+<button id="copy" disabled>正在读取精简版…</button>
+<div role="status" id="status"></div>
+<label hidden id="manual">长按或全选下方文字，手动复制<textarea readonly rows="4"></textarea></label>
+</div>
+<p class="alt"><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-lite.md">下载精简版</a> 后不用打开，直接作为附件发给支持读文件的 AI，说“请按文件陪我改稿”。<br>想装到电脑上？<a href="#install">看 Codex 和 Claude Code 用法 ↓</a></p>
+</section>
+<section class="example">
+<p class="caption">改稿示范　/　模拟情境下的回答节选</p>
+<h2>教人摆摊赚钱，第一句怎么说？</h2>
+<p>假设快收摊了，镜头对着一锅没卖完的卤肉。</p>
+<blockquote>“马上要收摊了，这锅卤肉还剩这么多。换成你，打折卖，还是原价接着等？”</blockquote>
+<p>当他开始替你琢磨这锅肉该怎么卖的时候，你这堂经营课，其实已经开始了。</p>
+<a href="https://github.com/liuhaisi2026212-maker/taishang-laojun#三轮改稿">接着看它怎样听懂你的口吻 →</a>
+</section>
+<section class="install" id="install">
+<h2>装到 Codex 或 Claude Code</h2>
+<p>电脑装好 Node.js 后，在终端运行。会为当前用户安装全部八个技能，已有同名修改请先备份。</p>
+<pre><code>npx -y skills add liuhaisi2026212-maker/taishang-laojun -g --all</code></pre>
+<p>装好后，把原稿贴过去，说“用太上老君，只改第一句，后面都别动”。</p>
+<a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/blob/main/docs/install-guide.md">完整安装说明</a>　<a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/releases">下载 ZIP / 完整 Bot</a>
+</section>
+</main>
+<footer>柳爷不迷糊 · <a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/blob/main/LICENSE">CC BY-NC 4.0</a> · <a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/blob/main/THIRD-PARTY-NOTICES.md">第三方声明</a></footer>
+</body></html>

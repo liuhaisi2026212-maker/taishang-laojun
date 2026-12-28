@@ -2,6 +2,12 @@
 
 这是一套文本技能包，不内置视频下载器、剪辑器或模型服务。完整使用需要智能体能读取技能文件；普通聊天产品可使用自包含 Bot 文本，实际能力取决于宿主。
 
+## 手机先试一句
+
+[打开试用页](https://liuhaisi2026212-maker.github.io/taishang-laojun/)，选“我有稿子”或“拿卤肉摊试试”。复制精简版和第一问，粘到常用 AI 的新对话里，确认内容后发送。原稿只发给你选择的工具，请先去掉私人信息和客户资料。
+
+无法复制或输入太长，可以[下载精简版](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-lite.md)作为附件，再发“按这份文件陪我改一句”。需要完整访谈和专项模块时用[完整 Bot](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-prompt.md)。不同工具的附件和字数上限各异。
+
 ## 收到 ZIP，先用包里这一版
 
 解压后直接打开含 README.md 的 taishang-laojun 文件夹。用支持项目指令的智能体打开整个目录，告诉它“请读取这个项目的 skills/taishang-laojun/SKILL.md 和炉心，用陪练方式带我做第一条”。需要安装时，把包内 skills 下的八个子文件夹作为同级目录一起导入，保留内部文件，先备份同名自定义内容。聊天智能体可直接使用包内 bot-prompt/liuye-bot-prompt.md，按宿主容量选精简版。核对 Bot 首段版本与 README 一致，技能目录应有 taishang-laojun/references/creator-coach.md。

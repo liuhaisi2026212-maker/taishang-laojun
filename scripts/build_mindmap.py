@@ -150,10 +150,13 @@ h2{{font-size:18px;margin:22px 0 10px}}
 .case span{{color:var(--muted);font-size:13px}}
 .foot{{list-style:none;padding:0;display:grid;gap:8px}}
 .note{{color:#6f7d93;font-size:12px;text-align:center;margin-top:18px}}
+nav{{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-bottom:18px}}
+nav a{{color:#a5e4ff;padding:6px 0;text-underline-offset:4px}}
 </style>
 </head>
 <body>
 <main>
+<nav aria-label="开始使用"><a href="https://liuhaisi2026212-maker.github.io/taishang-laojun/">试用太上老君 ↗</a><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-lite.md">下载精简版</a><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun">GitHub</a></nav>
 <h1>{escape(TITLE)}</h1>
 <p class="sub">{escape(SUBTITLE)}　·　版本 {VERSION}</p>
 <div class="stance"><b>{escape(STANCE[0])}</b>{escape(STANCE[1])}</div>

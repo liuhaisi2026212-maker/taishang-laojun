@@ -2041,3 +2041,7 @@ SOFTWARE.
 - 以及上文第 1、2 项的 blader/humanizer、op7418/Humanizer-zh。
 
 本仓库借用的是识别思路，规则用炼丹炉自己的语言重写，没有复制上述项目的原文。上述项目均以 MIT License 发布，许可全文与上文第 1 项相同，以各项目所附原始版权声明为准。
+
+## 6. GitHub 分享图与试用页
+
+分享图（docs/start/share.png）的文案、版式和场记板老君插画（docs/start/director.svg）为本项目原创。分享图文字使用 Google Fonts 提供的 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) 排版，Copyright 2014–2021 Adobe，许可为 [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/notosanssc/OFL.txt)。仓库只提供渲染后的 PNG 和原创 SVG，网页文字调用访问者设备的系统字体，不随仓库分发字体文件。

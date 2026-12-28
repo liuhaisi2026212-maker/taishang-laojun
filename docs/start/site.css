@@ -1,0 +1,40 @@
+:root{--paper:#fff6df;--ink:#1d2323;--hot:#c93515;--line:#d9d0ba;--sun:#ffbd40}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(92%,920px);color:var(--ink);background:var(--paper);font:17px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+header,nav,.hero,.options{display:flex;align-items:center;justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+strong{font-size:19px;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:3px 10px;border-radius:6px}
+nav{gap:24px;font-size:15px}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--hot)}
+nav a{text-decoration:none}
+a:hover{color:var(--hot)}
+.hero{padding:22px 3% 20px}
+.hero img{width:33%;height:auto}
+.caption{font-size:14px;font-weight:700;letter-spacing:.07em;color:#96311d;margin:0 0 12px}
+h1,h2,blockquote{line-height:1.3;margin:0}
+h1{font-size:clamp(26px,7.5vw,76px);letter-spacing:-.04em;line-height:1.2}
+h2{font-size:clamp(22px,4vw,31px)}
+em{font-style:normal;color:var(--hot);position:relative}
+em:after{content:"";position:absolute;bottom:-4%;left:0;width:100%;height:8%;background:var(--sun);border-radius:50%;transform:rotate(-3deg)}
+.launch{background:#fffdf8;padding:clamp(18px,4vw,38px);border:2px solid;border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
+p{margin:10px 0 18px}
+.options{gap:6px;background:#f2ecdf;padding:4px;border-radius:12px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;color:inherit;min-height:46px;border-radius:9px}
+.choice{flex:1;background:transparent}
+.choice[aria-pressed=true]{background:var(--ink);color:white}
+#question{border-left:4px solid var(--sun);padding-left:12px;margin:18px 0}
+#copy{width:100%;background:var(--hot);color:white;min-height:56px;font-size:18px}
+#copy:hover{background:#95260e}
+#copy:disabled{opacity:.7}
+#status:not(:empty),#manual:not([hidden]){display:block;margin-top:12px;font-weight:600}
+textarea,pre{font-size:16px;display:block;width:100%;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--ink);color:white;border-radius:10px;padding:16px}
+.alt,footer{color:#555447;font-size:15px;margin:16px 0 0}
+.install,.example{padding:48px 4%;border-bottom:1px solid var(--line)}
+blockquote{font-size:clamp(23px,4vw,34px);font-weight:800;margin:22px 0;line-height:1.45}
+footer{text-align:center;padding:8px 0 32px}
+@media(max-width:600px){
+ body{font-size:16px;width:90%}header{padding:14px 0}strong{font-size:16px}nav{font-size:14px;gap:14px}
+ .hero{padding:26px 0}.hero img{width:34%;margin-right:-2%}.caption{font-size:12px;letter-spacing:0;margin-bottom:8px}
+ .choice,.alt{font-size:14px}.launch{border-radius:14px;box-shadow:3px 3px 0}
+ .example,.install{padding:36px 1%}
+}

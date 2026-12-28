@@ -1,57 +1,74 @@
-# 太上老君 · 你的短视频编导
+# 太上老君 · 你的 AI 短视频编导
+
+[**手机直接试用 →**](https://liuhaisi2026212-maker.github.io/taishang-laojun/)　[下载精简版](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-lite.md)　[电脑安装](#电脑安装)　[创作全景图](https://liuhaisi2026212-maker.github.io/taishang-laojun/mindmap/preview.html)
+
+[![太上老君 · 说到哪一句，观众就划走了？把你的开头发来，一起改一句。](docs/start/share.png)](https://liuhaisi2026212-maker.github.io/taishang-laojun/)
 
 **“我明明教别人赚钱，为什么大家却不感兴趣？”**
 
 > 你只告诉了他一个好处，他却在心里替自己列出了五个做不到的理由。
 
-当前版本 **1.0.0** · [更新记录](docs/validation.md) · [下载和发布记录](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases)
+假设你教摊主做生意，镜头对着一锅没卖完的卤肉。太上老君在一次模拟改稿里，给了这么个开头。
 
-<a href="https://liuhaisi2026212-maker.github.io/taishang-laojun/mindmap/preview.html"><img align="right" width="108" src="docs/mindmap/overview.svg" alt="点开创作全景图"></a>
+> 马上要收摊了，这锅卤肉还剩这么多。换成你，打折卖，还是原价接着等？
 
-你说“用 AI 接商单”，他想的可能是“客户从哪儿来？”换成“昨晚剪口误那半小时，能不能省下来？”，他马上就能想起自己的事。[看看这五个理由](skills/taishang-laojun/references/core-mind.md#观众离这个好处有多远)。
+当他开始替你琢磨这锅肉该怎么卖的时候，你这堂经营课，其实已经开始了。[看“五个理由”的完整推演](skills/taishang-laojun/references/core-mind.md#观众离这个好处有多远)
 
-这是柳爷的自媒体分身。把你卡住的那段稿子给它，听它说说观众可能在哪一句划走，再用你手头的东西改一次。
+太上老君是柳爷的自媒体分身。把它带回去，给它看你的作品，告诉它哪句不像你，再带着观众的反馈回来改下一条。让它慢慢成为只属于你的编导。
 
-## 30 秒装上
+## 先改一句
+
+**手机或普通聊天工具**　[点这里复制精简版和第一问](https://liuhaisi2026212-maker.github.io/taishang-laojun/)，粘到你常用的 AI 新对话里发送。没有现成稿子，就选“拿卤肉摊试试”。超出字数时，[下载精简版](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-lite.md) 后不用打开，直接作为附件发给支持读文件的 AI，再把原稿和这句一起发过去。
+
+> 请按太上老君的方式看这段口播。假设你第一次刷到我，哪句话一出来你就想划走？只改这一句，说说为什么。
+
+### 电脑安装
+
+用 Codex 或 Claude Code，先装好 Node.js，备份同名自定义技能，再在终端运行下面的命令。它会给当前用户安装全部八个技能。
 
 ```bash
 npx -y skills add liuhaisi2026212-maker/taishang-laojun -g --all
 ```
 
-装好后，对 Codex 或 Claude Code 说 **“用太上老君。假设你第一次刷到我，哪句话一出来你就想划走？帮我改一句。”** 把原稿一起贴上。
+装好后，给它原稿和上面那句话。[下载 1.0.0 整包](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/download/v1.0.0/taishang-laojun-1.0.0.zip) · [拿到 ZIP 怎么用](docs/install-guide.md#收到-zip先用包里这一版) · [其他安装方式](docs/install-guide.md)
 
-- **用聊天智能体**　下载 [精简陪练](bot-prompt/liuye-bot-lite.md) 或 [完整 Bot](bot-prompt/liuye-bot-prompt.md)，按工具支持的长度和附件方式使用。
-- **手里有 ZIP**　直接打开解压目录，按[包内用法](docs/install-guide.md#收到-zip先用包里这一版)使用。上面的命令装的是 GitHub 当前版。
-- [看看整张创作全景图](https://liuhaisi2026212-maker.github.io/taishang-laojun/mindmap/preview.html) · [其他安装方式](docs/install-guide.md)
+## 三轮改稿
 
-## 改一次给你看
+**同一个人卖同一筐鸡蛋，换个买家，上一条说得最痛快的那句话还留吗？**
 
-用户发来一段 AI 写的卖土鸡蛋口播，补了一句：“我家就在山里，鸡是散养的，大概三百只，我每天早上去鸡窝捡蛋。”
+下面是 1.0.0 精简 Bot 在同一对话里的实测节选。卖家和买家都是假设的，斜体为提问摘要，引用为回答原句。没有真实投放或成交数据。
 
-**AI 初稿**
+**第一轮**　*我在山里养了三百来只散养鸡，每天早上自己捡蛋。写给家里买菜的人，怎么一念就像假广告？*
 
-> 在这个快节奏的时代，我们越来越难吃到一颗真正的好鸡蛋。今天，我想和大家分享我们家的土鸡蛋。我们的鸡生活在广阔的山林中，自由觅食，每一颗鸡蛋都凝聚着大自然的馈赠。它不仅营养丰富，更承载着满满的乡愁与匠心……让我们一起守护这份纯粹。
+> 你念着觉得像假广告，毛病出在最根本的一处：创作者想让观众产生的感受，不应该直接变成台词。
 
-**炼丹炉改完（早期改稿测试实录）**
+它点出了“乡愁与匠心”的问题，自己却添了一句“个头有大有小，不像超市里机器按大小挑出来的那么齐整”。卖家没说过这个。
 
-> （蹲在鸡窝边，手里拿着刚捡的蛋）<br>
-> 网上卖土鸡蛋的那么多，你肯定在想，哪来那么多真土鸡。<br>
-> （镜头扫一下鸡窝和后面的山）<br>
-> 我家就在山里，养了三百来只，散养，白天满山跑。<br>
-> 每天早上我就来这儿捡蛋。（从窝里摸出一个，递到镜头前）你看，今天早上的，还热乎。<br>
-> 鸡就这么多，蛋也就这么多。
+**第二轮**　*我没说要跟超市比。我说话直，爱用短句。手机能拍到翻草窝捡蛋，壳上还沾着草屑。*
 
-追问为什么这么改，就能看出这里的取舍。刷到土鸡蛋的人，心里第一句是“网上卖的哪有那么多真的”，开头直接把这句说出来，下一秒用捡蛋的画面接住；“营养丰富”你没测过，删掉；“还热乎”只有刚捡出来时拍才成立。
+> 早上刚进山里鸡棚，翻草窝捡蛋。
+>
+> 我家在山里养了大概三百来只散养鸡，每天早上自己一个个捡。你看这颗，壳上还沾着点草屑。
+>
+> 蛋壳看着不干净，嫌麻烦要洗的别拍，早上刚从草窝里捡出来的。
 
-## 用得越久，怎样让它越像你的编导？
+最后一句是卖家自己示范的说法。草屑是镜头里能拍到的细节，单靠它证明不了鸡的养殖方式。
 
-第一次，给它一段你真的说过的话。第二次，指出它改得最不像你的那句，亲口改给它听。等你发完作品，把最意外的一条反馈也带回来。
+**第三轮**　*现在拍给附近小餐馆的采购，想谈长期拿货。每天能供多少、价格和配送还没算清。*
 
-比如你说“别写匠心，我平时就说还热乎”。下一条卖的换成了别的东西，它该学到的是你愿意拿一个眼前能验证的细节说话。把“还热乎”贴到每条稿子里，味道就不对了。
+> “窝里有多少捡多少”也不能原样搬过来。散客买一顿饭的量，多点少点无所谓；小餐馆要是把土鸡蛋放进固定菜品里，大概最怕突然断供。
 
-**换对话前可以这样说**　“把我挑过的说法、不要的说法和理由留给我。哪些只适合这一次，哪些下次还能用，分开写。”自己检查，删去不想留下的内容，下回和新素材一起贴给它。[看陪练方法](skills/taishang-laojun/references/creator-coach.md#养成自己的编导)。
+短句可以留，“嫌麻烦要洗的别拍”得重新考虑。采购想知道的是怎么交货、能不能按时送到。稿里还有句“大饭店供不起”，卖家没算过账，这句也得删。[查看三轮问答和拍前核对](docs/three-rounds.md)
 
-它只能用当前能读到的资料。自动记忆取决于你用的工具。它能写稿、帮你设计验证办法和交接拍摄意图，剪辑与发布由你另行安排。没有实测过所有平台，也不承诺播放、涨粉或收入。
+## 换个对话，怎么接着用？
+
+发完作品，把最意外的一条反馈带回来。换对话前可以这样说。
+
+> 把我挑过的说法、不要的说法和理由留给我。哪些只适合这一次，哪些下次还能用，分开写。
+
+自己检查，删去不想留下的内容，下回和新素材一起贴给它。[看陪练方法](skills/taishang-laojun/references/creator-coach.md#养成自己的编导)
+
+它只能用当前能读到的资料。自动记忆取决于你用的工具。剪辑与发布由你另行安排。没有实测过所有平台，也不承诺播放、涨粉或收入。
 
 ## 你现在卡在哪一步？
 
@@ -81,9 +98,11 @@ npx -y skills add liuhaisi2026212-maker/taishang-laojun -g --all
 
 ## 下载后给智能体什么
 
-**只想给一份文件：** [Bot版完整流程](bot-prompt/liuye-bot-prompt.md)。智能体的[精简版](bot-prompt/liuye-bot-lite.md)保留陪练、原句和两段故事，完整访谈与专项模块见完整版。
+当前版本 **1.0.0** · [更新记录](docs/validation.md) · [下载和发布记录](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases)
 
-**支持技能文件的智能体：** 整个仓库作为项目，或一起安装 skills 下八个子目录（含参考文件）。详见[安装说明](docs/install-guide.md)。不假定所有宿主都兼容，实测边界见[验证说明](docs/validation.md)。
+[下载完整 Bot](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-prompt.md) 可一次提供完整流程。[精简版](bot-prompt/liuye-bot-lite.md)保留陪练、原句和两段故事，完整访谈与专项模块见完整版。
+
+**支持技能文件的智能体**　可以把整个仓库作为项目，或一起安装 skills 下八个子目录（含参考文件）。详见[安装说明](docs/install-guide.md)。不假定所有宿主都兼容，实测边界见[验证说明](docs/validation.md)。
 
 方法阅读：[配方全集](docs/formulas.md)；[炉心](skills/taishang-laojun/references/core-mind.md)；[案例库](skills/taishang-laojun/references/case-book.md)；[访谈框架](docs/flavor-interview.md)；[去AI味](docs/deai-rulebook.md)；[发前合规排雷](skills/taishang-laojun/references/compliance-check.md)。[本地全景图](docs/mindmap/炼丹炉全景图.html)可下载后在浏览器打开；[在线预览](https://liuhaisi2026212-maker.github.io/taishang-laojun/mindmap/preview.html)展示远程 main，未发布的本地修复不会出现在该页面。
 

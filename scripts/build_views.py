@@ -80,7 +80,8 @@ def render(bot=False, lite=False):
 
 GENERATED = {'docs/formulas.md': lambda: render(),
              'bot-prompt/liuye-bot-prompt.md': lambda: render(True),
-             'bot-prompt/liuye-bot-lite.md': lambda: render(True, True)}
+             'bot-prompt/liuye-bot-lite.md': lambda: render(True, True),
+             'docs/start/lite.txt': lambda: render(True, True)}
 
 
 def main():
