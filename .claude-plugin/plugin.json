@@ -1,7 +1,7 @@
 {
   "name": "taishang-laojun",
-  "version": "0.9.1",
-  "description": "柳爷的自媒体创作判断工具箱：按用户资源与阶段帮助做出自己的内容。",
+  "version": "0.12.0",
+  "description": "陪创作者做自媒体的编导和操盘手。用自己的素材做内容，学会判断，跟着反馈调整。",
   "author": {
     "name": "柳爷"
   },

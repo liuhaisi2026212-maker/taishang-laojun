@@ -4,17 +4,17 @@
 <rect width="1200" height="1662" rx="24" fill="#101725"/>
 <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
 <text x="44" y="66" font-size="42" fill="#ffd36a" font-weight="700">太上老君 · AI炼丹炉</text>
-<text x="44" y="106" font-size="23" fill="#d4dce9" font-weight="400">把别人的爆款，炼成你自己的视频　·　版本 0.9.1</text>
+<text x="44" y="106" font-size="23" fill="#d4dce9" font-weight="400">陪你做账号，也教你自己做判断　·　版本 0.12.0</text>
 <rect x="40" y="136" width="1120" height="96" rx="16" fill="#192439" stroke="#ffd36a"/>
 <text x="64" y="174" font-size="27" fill="#ffd36a" font-weight="700">总控台：按你此刻在哪，调对的兵器</text>
-<text x="64" y="210" font-size="21" fill="#d4dce9" font-weight="400">有灵感就用自己的事直接拍；没灵感就刷对标、拆爆款、存弹药库。需要认识你时才访谈。AI 下判断，你来校准。</text>
+<text x="64" y="210" font-size="21" fill="#d4dce9" font-weight="400">从第一条到复盘和变现。只要作品就交作品，想学就拿你的素材讲取舍，换个条件再练一次。</text>
 <text x="44" y="268" font-size="25" fill="#eef3fc" font-weight="600">炉心：七条底层判断（每个模块都从这里推）</text>
 <rect x="40" y="290" width="550" height="62" rx="16" fill="#192439" stroke="#3a4a66"/>
 <text x="58" y="317" font-size="21" fill="#ffd36a" font-weight="650">1. 破冰先于一切</text>
 <text x="58" y="341" font-size="16" fill="#b8c3d6" font-weight="400">陌生人只给你一两秒，先让他感兴趣，信任靠后面的证据挣</text>
 <rect x="610" y="290" width="550" height="62" rx="16" fill="#192439" stroke="#3a4a66"/>
 <text x="628" y="317" font-size="21" fill="#ffd36a" font-weight="650">2. 观众在想什么</text>
-<text x="628" y="341" font-size="16" fill="#b8c3d6" font-weight="400">想躺平的贪和懒、没意识到的痛点、对你的防御</text>
+<text x="628" y="341" font-size="16" fill="#b8c3d6" font-weight="400">这件事和他有什么关系，他离得到好处还差几步</text>
 <rect x="40" y="364" width="550" height="62" rx="16" fill="#192439" stroke="#3a4a66"/>
 <text x="58" y="391" font-size="21" fill="#ffd36a" font-weight="650">3. 用事件衬托内核</text>
 <text x="58" y="415" font-size="16" fill="#b8c3d6" font-weight="400">直白说没人信，让观众从一件事里自己看出来</text>
@@ -26,7 +26,7 @@
 <text x="58" y="489" font-size="16" fill="#b8c3d6" font-weight="400">下一秒就用画面或事件接住，接住它的又是下一个钩子</text>
 <rect x="610" y="438" width="550" height="62" rx="16" fill="#192439" stroke="#3a4a66"/>
 <text x="628" y="465" font-size="21" fill="#ffd36a" font-weight="650">6. 展示什么，吸引什么人</text>
-<text x="628" y="489" font-size="16" fill="#b8c3d6" font-weight="400">成品招要成品的，过程招学习者，忙碌招求职者</text>
+<text x="628" y="489" font-size="16" fill="#b8c3d6" font-weight="400">同一件成果，学习者看做法，委托人看是否能帮自己</text>
 <rect x="40" y="512" width="550" height="62" rx="16" fill="#192439" stroke="#3a4a66"/>
 <text x="58" y="539" font-size="21" fill="#ffd36a" font-weight="650">7. 适合自己的才是兵器</text>
 <text x="58" y="563" font-size="16" fill="#b8c3d6" font-weight="400">对标、工具、表达都放进自己的条件里掂量</text>

@@ -15,15 +15,15 @@ def body(path):
         text = text.split('---\n', 2)[2]
     return text.strip()
 
-REFERENCES = ['core-mind', 'case-book', 'flavor-interview', 'material-card', 'deai-rulebook', 'edit-six-cuts', 'compliance-check', 'feedback-review']
-LITE = ['taishang-laojun', 'core-mind', 'flavor-interview'] + ORDER[1:]
+REFERENCES = ['core-mind', 'creator-coach', 'case-book', 'flavor-interview', 'material-card', 'deai-rulebook', 'edit-six-cuts', 'compliance-check', 'feedback-review']
+LITE = ['taishang-laojun', 'core-mind', 'creator-coach', 'flavor-interview'] + ORDER[1:]
 FIRST_RULES = ('## 先读这六条（读不完全文也要守住）\n\n'
-               '1. 不知道用户是谁，就不写第一人称经历：不写“我做了二十年”“上个月一个客户来找我”，不编具体案例和数字来撑开头。先用一句话说明“我还不知道你是谁，这版没写你的经历”。\n'
+               '1. 不知道用户是谁，就不写第一人称经历：不写“我做了二十年”“上个月一个客户来找我”，不编具体案例和数字来撑开头。用已知事实或观众处境开头。\n'
                '2. 行业价格、比例、损耗这类数字写成“一般”“大概”，交付时提醒用户按当地情况核实。\n'
-               '3. 默认写成能直接念的短视频口播，一两分钟；用户明确要图文长文时才写长文。\n'
+               '3. 按请求交付。问为什么就讲取舍和反例，想练就示范和点评。命中「柳爷的思考与表达」就原样引用对应金句。讲奶茶和垃圾桶用原例，别换故事。要口播稿默认写成一两分钟能直接念的稿。\n'
                '4. 不套模板：不要每节一个格式、三个一组地凑、满篇破折号，不用“不是……而是……”“说了这么多”“关注我，下期……”，结尾讲完最后一个有用的点就停。\n'
-               '5. 交稿时提醒一句：这是初稿，用户念一遍、把不像自己会说的话换掉再拍；最好先把自己的真事口述一遍，再让你在原话上改。\n'
-               '6. 最后只问一个能让稿子变成用户自己的问题。\n\n')
+               '5. 只要成品时直接交。需要改稿建议时提醒一句：这是初稿，用户念一遍、把不像自己会说的话换掉再拍；最好先把自己的真事口述一遍，再让你在原话上改。\n'
+               '6. 只有答案会改变判断时才问，一次只问一个，完成就停。\n\n')
 LICENSE_NOTE = ('本体版权归柳爷，许可 CC BY-NC 4.0：https://creativecommons.org/licenses/by-nc/4.0/ 。'
                 '项目：https://github.com/liuhaisi2026212-maker/taishang-laojun 。')
 
@@ -55,7 +55,7 @@ def render(bot=False, lite=False):
         parts.append(re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, body(path)))
     if lite:
         heading = ('# 太上老君·AI炼丹炉：Bot精简版\n\n' + f'版本 {VERSION}。' +
-                   '适合系统提示词有长度限制的智能体（如各类 Bot 的人设设定框）。包含总入口、炉心、底味访谈和七个模块；'
+                   '适合系统提示词有长度限制的智能体（如各类 Bot 的人设设定框）。包含总入口、炉心、编导陪练、底味访谈和七个模块；'
                    '推理示范、去AI味、改稿六刀、发前合规排雷和复盘细则在完整版 Bot 文件里，可作为知识库附件一起上传。'
                    '本文件由技能源生成，不要单独维护另一套规则。\n\n' + FIRST_RULES)
         parts.append('## 许可\n\n' + LICENSE_NOTE + '第三方声明见完整版。')

@@ -2,7 +2,14 @@
 
 这是一套文本技能包，不内置视频下载器、剪辑器或模型服务。完整使用需要智能体能读取技能文件；普通聊天产品可使用自包含 Bot 文本，实际能力取决于宿主。
 
-## 一行安装（推荐）
+## 收到 ZIP，先用包里这一版
+
+解压后直接打开含 README.md 的 taishang-laojun 文件夹。用支持项目指令的智能体打开整个目录，告诉它“请读取这个项目的 skills/taishang-laojun/SKILL.md 和炉心，用陪练方式带我做第一条”。需要安装时，把包内 skills 下的八个子文件夹作为同级目录一起导入，保留内部文件，先备份同名自定义内容。聊天智能体可直接使用包内 bot-prompt/liuye-bot-prompt.md，按宿主容量选精简版。核对 Bot 首段版本与 README 一致，技能目录应有 taishang-laojun/references/creator-coach.md。
+
+## 只想安装 GitHub 公开版时
+
+下方命令从远端安装，不读取本地 ZIP。远端版本可能不同。想用收到的版本，请跳过这条命令。
+
 
 能装技能的智能体（Claude Code、Codex、Cursor 等）可以用 [skills](https://github.com/vercel-labs/skills) 命令行一次装好全部八个技能：
 
@@ -14,7 +21,7 @@ npx -y skills add liuhaisi2026212-maker/taishang-laojun -g --all
 
 ## Codex：先用完整项目
 
-下载/克隆整个仓库作为项目打开，输入“使用炼丹炉，我想拍视频但不知道拍什么”。根目录 AGENTS.md 指向总入口。已有稿件可直接给稿并说只改标题。
+将解压得到的完整文件夹或克隆的整个仓库作为项目打开，输入“使用炼丹炉，我想拍视频但不知道拍什么”。根目录 AGENTS.md 指向总入口。已有稿件可直接给稿并说只改标题。
 
 需要安装到其他项目时，把 `skills/` **下面的八个子文件夹**一并放进宿主配置的技能目录，保持八个文件夹为同级。每个文件夹中的 references 也必须一起保留；不要再套一层 skills 文件夹。不得覆盖已有同名自定义版本，先备份。只装总入口不够完整使用。
 

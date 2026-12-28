@@ -1,5 +1,6 @@
 """Regression checks for UTF-8 I/O, Windows Markdown links, and compliance linter."""
 from pathlib import Path
+import hashlib
 import importlib.util
 import json
 import ntpath
@@ -24,6 +25,79 @@ def load_compliance_linter():
 
 
 class PortabilityTests(unittest.TestCase):
+    def test_coaching_in_standalone_views(self):
+        for lite in (False, True):
+            view = build_views.render(bot=True, lite=lite)
+            with self.subTest(lite=lite):
+                self.assertEqual(view.count('# 陪一个人做自己的账号'), 1)
+                for phrase in ('感知难度', '没有测量尺度', '已经在做选择',
+                               '不能独自证明', '删掉它以后', '谁看到了什么',
+                               '怎么点评', '只要成品时直接交', '不假装永久记得'):
+                    self.assertIn(phrase, view, msg=phrase)
+                self.assertNotIn('](references/creator-coach.md)', view)
+                self.assertNotIn('最后只问一个', view)
+
+    def test_teaching_quotes_and_story_order(self):
+        # Pin the wording independently from the generator, including qualifiers.
+        phrases = (
+            '观众对利益的感知，取决于他距离这个利益有多远。',
+            '利益越大，未必越有吸引力。观众越容易想象自己获得这个利益，吸引力往往越强。',
+            '内容吸引力 ≈ 预期收益 × 获得收益的可信度 ÷ 感知难度',
+            '观众产生需求之前，先让他产生兴趣。',
+            '没兴趣 → 感到跟自己有关 → 产生好奇 → 发现价值 → 想要获得 → 相信自己也可以。',
+            '创作者想让观众产生的感受，不应该直接变成台词。',
+            '真正高级的表达，是设计一个场景，让观众自己产生那个感受。',
+            '观众自己得出的结论，通常比创作者直接灌输的结论更有说服力。',
+            '信息密度应该包含心理价值。',
+            '一句话即使没有提供新的知识，也可能非常重要。',
+            '删掉它以后，观众损失了什么？',
+            '一条视频可以同时满足不同人群的不同需求。',
+            '同样一条奶茶广告，普通人看到的是自己可以学会的技能，老板看到的是自己愿意购买的服务。',
+            '通过同一个可验证的结果，让不同身份的观众分别发现属于自己的价值。',
+            '不需要同时写两段营销文案，也不需要分别向两种人推销。',
+        )
+        stories = (
+            ('你有没有想过，观众可能非常想赚钱，但他并不相信自己能赚到你说的这笔钱。',
+             '当你告诉他可以用 AI 接商单赚钱的时候，你想到的是收益，他想到的却可能是自己不会 AI、没有客户、没有渠道。',
+             '你只告诉了他一个好处，他却在心里替自己列出了五个做不到的理由。',
+             '所以，' + phrases[1], '你现在需要考虑的是，能不能先让他看到一个离自己足够近的好处？'),
+            ('我不会 AI。','我不会做视频。','我没有客户。','我没有渠道。','我真的能接到单吗？'),
+            ('空杯子来代替一下啊','哎，这奶茶不就来了吗？','总不能让你先嘬一口',
+             '隔着屏幕就能想象出','珍珠有多弹，鲜奶有多丝滑，黑糖怎么挂杯。'),
+            ('你家的垃圾桶，买什么样的垃圾袋最合适？','平铺宽 45、50',
+             '我家这桶得买多大的呀？','挨个往桶上套一遍','差的那一截给我标红。'),
+        )
+        for name in ['skills/taishang-laojun/references/core-mind.md', *build_views.GENERATED]:
+            with self.subTest(path=name):
+                view = (build_views.ROOT / name).read_text(encoding='utf-8')
+                self.assertEqual(view.count('## 柳爷的思考与表达'), 1)
+                section = view.split('## 柳爷的思考与表达')[1].split('### 从一个案例提炼')[0]
+                lines = [line[2:] for line in section.splitlines() if line.startswith('> ')]
+                for phrase in phrases:
+                    self.assertIn(phrase, lines, msg=phrase)
+                quoted = ' '.join(lines)
+                for story in stories:
+                    pos = 0
+                    for fragment in story:
+                        pos = quoted.index(fragment, pos) + len(fragment)
+                self.assertNotIn('老照片', section)
+                self.assertIn('点名要原话，只给对应原文', section)
+
+    def test_approved_teaching_passages(self):
+        # Reviewed wording, punctuation and order. Recheck against the originals
+        # before changing this digest. Never regenerate it as part of a build.
+        expected = "0b377cd4166b9e73f8f450be9372fa456dadbc87dd38f679737d764e13f098ba"
+        for name in ['skills/taishang-laojun/references/core-mind.md', *build_views.GENERATED]:
+            with self.subTest(path=name):
+                view = (build_views.ROOT / name).read_text(encoding='utf-8')
+                section = view.split('## 柳爷的思考与表达')[1].split('### 从一个案例提炼')[0]
+                lines = [line[2:] for line in section.splitlines() if line.startswith('> ')]
+                self.assertEqual(len(lines), 37)
+                self.assertEqual(hashlib.sha256('\n'.join(lines).encode('utf-8')).hexdigest(),
+                                 expected, 'Check quoted wording and order against reviewed originals')
+                self.assertIn('只索取公式原文时，单独给出公式，不附说明。', section)
+                self.assertIn('解释或应用公式时要说明它只是思考提示', section)
+
     def test_windows_links_match_published_views(self):
         expected = (build_views.ROOT / 'docs/formulas.md').read_text(encoding='utf-8')
         with patch('os.path.relpath', ntpath.relpath):
