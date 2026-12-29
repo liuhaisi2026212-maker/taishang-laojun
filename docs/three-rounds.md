@@ -1,6 +1,6 @@
 # 卖给家庭的一句话，能不能拿去卖给餐馆？
 
-[回到三轮改稿](../README.md#三轮改稿) · [把精简版带回去试试](https://liuhaisi2026212-maker.github.io/taishang-laojun/)
+[回到项目首页](../README.md) · [下载太上老君](https://liuhaisi2026212-maker.github.io/taishang-laojun/)
 
 2026-12-28，使用 [1.0.0 精简 Bot](https://github.com/liuhaisi2026212-maker/taishang-laojun/blob/1da95ea/bot-prompt/liuye-bot-lite.md)，在一个新对话里连续追问。以下仅展示模拟提问和对应回答，保留了初稿里的错误。单次测试不能代表每次回答，人物与生意均为假设，未验证投放、询盘或成交。
 

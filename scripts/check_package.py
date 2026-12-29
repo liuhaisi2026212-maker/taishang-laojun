@@ -5,6 +5,7 @@ import re
 import shutil
 import tempfile
 import build_mindmap
+import downloads
 import build_views
 from build_views import ORDER
 
@@ -56,7 +57,7 @@ def check():
             continue
         for target in re.findall(r'\[[^\]]+\]\(([^)]+)\)', path.read_text(encoding="utf-8")):
             if '://' not in target and not target.startswith('#'):
-                if not (path.parent/target.split('#')[0]).exists():
+                if not (path.parent/target.split('#')[0].split('?')[0]).exists():
                     errors.append(f'Broken repository link: {path.relative_to(ROOT)} -> {target}')
     # Skill text teaches the AI how to talk, so it must pass the same fake-contrast gate.
     import importlib.util
@@ -69,6 +70,7 @@ def check():
             continue  # the rulebook quotes the patterns it bans
         for hit in linter.analyze(path.read_text(encoding="utf-8"), allow)['hard_blocks']:
             errors.append(f"Fake-contrast shell in skill text: {path.relative_to(ROOT)}:{hit['line']} {hit['text'][:30]}")
+    downloads.check_desktop(ROOT / downloads.DESKTOP)
     if errors:
         raise SystemExit('\n'.join(errors))
     print(f'PASS: {len(ORDER)} skill identities, isolated copied-package references, repository links, synchronized views, mindmap, notices and fake-contrast gate')

@@ -7,11 +7,11 @@
     {
       "name": "taishang-laojun",
       "source": "./",
-      "description": "自媒体编导与操盘陪练，从选题、写稿到复盘和变现",
-      "version": "1.0.0"
+      "description": "短视频编导和操盘手，判断赛道和热点、改开头、找出流量问题，陪你设计变现路径",
+      "version": "1.1.0"
     }
   ],
   "metadata": {
-    "description": "太上老君炼丹炉：按用户资源与创作阶段调度的自媒体工具箱"
+    "description": "太上老君 · 柳爷的自媒体编导和操盘手"
   }
 }

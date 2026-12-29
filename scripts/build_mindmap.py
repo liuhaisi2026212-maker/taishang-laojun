@@ -52,7 +52,7 @@ MODULES = [
 ]
 
 FOOTER = [
-    ('底味访谈', '需要认识你时才用：让你越聊越想说，AI 替你总结成使用者档案'),
+    ('底味访谈', '从一件具体的事聊起。你想带走时才整理成档案'),
     ('反馈复盘', '从实际反馈找偏差，有分发异常迹象才排查限流'),
     ('底线', '不编经历和数字 · 钩子要兑现 · 发前合规排雷 · 不服务害人的需求'),
 ]
@@ -156,7 +156,7 @@ nav a{{color:#a5e4ff;padding:6px 0;text-underline-offset:4px}}
 </head>
 <body>
 <main>
-<nav aria-label="开始使用"><a href="https://liuhaisi2026212-maker.github.io/taishang-laojun/">试用太上老君 ↗</a><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-lite.md">下载精简版</a><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun">GitHub</a></nav>
+<nav aria-label="开始使用"><a href="https://liuhaisi2026212-maker.github.io/taishang-laojun/">下载太上老君 ↗</a><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-lite.md">下载精简版</a><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun">GitHub</a></nav>
 <h1>{escape(TITLE)}</h1>
 <p class="sub">{escape(SUBTITLE)}　·　版本 {VERSION}</p>
 <div class="stance"><b>{escape(STANCE[0])}</b>{escape(STANCE[1])}</div>
@@ -188,7 +188,7 @@ VIEWS = {'docs/mindmap/overview.svg': svg, 'docs/mindmap/preview.html': html, 'd
 
 def main(root=ROOT):
     for name, render in VIEWS.items():
-        (root / name).write_text(render(), encoding='utf-8')
+        (root / name).write_bytes(render().encode('utf-8'))
 
 
 if __name__ == '__main__':

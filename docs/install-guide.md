@@ -1,84 +1,63 @@
-# 安装炼丹炉
+# 太上老君怎么用
 
-这是一套文本技能包，不内置视频下载器、剪辑器或模型服务。完整使用需要智能体能读取技能文件；普通聊天产品可使用自包含 Bot 文本，实际能力取决于宿主。
+## 手机和普通 AI 对话
 
-## 手机先试一句
+下载 TXT，不需要打开阅读。在能读文本附件的 AI 中新建对话，上传这份文件，和它说“请按这份文件当我的短视频编导”，接着说你想解决的事。若浏览器显示正文，先用浏览器的分享或保存功能把它存到「文件」。
 
-[打开试用页](https://liuhaisi2026212-maker.github.io/taishang-laojun/)，选“我有稿子”或“拿卤肉摊试试”。复制精简版和第一问，粘到常用 AI 的新对话里，确认内容后发送。原稿只发给你选择的工具，请先去掉私人信息和客户资料。
+换新对话时重新附上文件。手机和电脑上的普通聊天都可以这样用。文字版保留账号方向、热点判断、开头、互动、复盘、变现与柳爷原话。它不能自动读取你以前的对话，也不提供本地档案功能。
 
-无法复制或输入太长，可以[下载精简版](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-lite.md)作为附件，再发“按这份文件陪我改一句”。需要完整访谈和专项模块时用[完整 Bot](https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-prompt.md)。不同工具的附件和字数上限各异。
+## 电脑上怎么用
 
-## 收到 ZIP，先用包里这一版
+解压电脑包（太上老君-电脑版.zip 或 taishang-laojun-desktop.zip），打开「太上老君-个人编导」。只看自己用的工具那一行。装好后直接说“太上老君，帮我看看这条视频该怎么拍”，再讲你想拍的事。
 
-解压后直接打开含 README.md 的 taishang-laojun 文件夹。用支持项目指令的智能体打开整个目录，告诉它“请读取这个项目的 skills/taishang-laojun/SKILL.md 和炉心，用陪练方式带我做第一条”。需要安装时，把包内 skills 下的八个子文件夹作为同级目录一起导入，保留内部文件，先备份同名自定义内容。聊天智能体可直接使用包内 bot-prompt/liuye-bot-prompt.md，按宿主容量选精简版。核对 Bot 首段版本与 README 一致，技能目录应有 taishang-laojun/references/creator-coach.md。
+- **Codex、反重力（Antigravity）**　用应用直接打开「太上老君-个人编导」文件夹，在里面新建对话。
+- **DeepSeek Harness（dsh）**　在「太上老君-个人编导」目录启动 dsh。普通 DeepSeek 聊天可用 TXT。
+- **WorkBuddy**　点「技能 → 添加技能 → 上传技能」，选文件夹里的「太上老君技能.zip」。这个小包不用再解压。
+- **豆包工作**　在「技能」里选导入本地技能。如果可选 ZIP，选「太上老君技能.zip」。如需文件夹，按下方方法解压后选完整技能目录。普通豆包聊天可用 TXT。
+- **Hermes Agent（爱马仕）**　把下方的完整技能目录放入当前用户的技能库，默认在 `~/.hermes/skills/`。在新对话中查看技能列表，搜索 `taishang-laojun`。
+- **Claude Code**　把完整技能目录放入当前项目的 `.claude/skills/`。
+- **OpenClaw**　把完整技能目录放入正在使用的工作区的 `skills/`。
+- **其他工具**　如果支持导入含 `SKILL.md` 的技能包，按工具说明导入「太上老君技能.zip」。只支持读附件时，用下载页的 TXT。
 
-## 只想安装 GitHub 公开版时
+### 需要完整技能目录时
 
-下方命令从远端安装，不读取本地 ZIP。远端版本可能不同。想用收到的版本，请跳过这条命令。
+把「太上老君技能.zip」解压到名为 `taishang-laojun-short-video-director` 的新文件夹。打开这一层就能看到 `SKILL.md`、`references` 和 `scripts`。将这个文件夹整体放入对应的技能库，避免多套一层或覆盖已有技能。也可直接用电脑包里的 `.agents/skills/taishang-laojun-short-video-director`，两处内容完全相同。
 
+只导入技能时选里面的小包，别上传整个个人编导文件夹。技能在列表里可能显示英文名 `taishang-laojun-short-video-director`。工具版本、权限、能否运行脚本各有不同。无法导入时，换用能读文本附件的 AI 加载 TXT。
 
-能装技能的智能体（Claude Code、Codex、Cursor 等）可以用 [skills](https://github.com/vercel-labs/skills) 命令行一次装好全部八个技能：
+## 个人编导
+
+仅导入技能或使用 TXT 时，默认只用本次对话。想保留个人偏好，需要在电脑上完整解压并保留隐藏文件，用支持本地工作的工具打开「太上老君-个人编导」文件夹。工具需能读取项目说明、读写本地文件、运行 Python 3.9 或以上版本。本人明确要求并确认写入成功后再复用。同一个账号下次打开这个文件夹。换账号请重新解压一份空白包。
+
+- “我想拍给来买的顾客。以后先说什么情况下普通款能用，别上来就讲参数。这个取舍帮我记在这里。” 相同目录下一次对话可以读回。你可以要求“只说这回记住了什么”。
+- “上回来的都是同行，我还想找买家。对照我原来的目标，下条只改一个地方。先别保存。” 只在这次对话内试。要留下观察或试法，明确说需要留哪条。反馈不能自动覆盖你的偏好。
+- “这条换给同行看，先别用旧的做法。” 暂停使用，与“把先讲普通款那条忘掉”分开处理。想清空可明确说“清空这个目录的全部个人编导记录”。
+- “把我已经确认的取舍整理成能带走的一段话。” 先核对，再贴到另一个工具。单独上传 Bot 文本时，只有当前对话和你提供的资料可用。
+
+本地记录位于该目录的 `.laojun-private/director.json`，普通文本，未加密。每条记录包括适用条件、决定或观察、依据和何时重判。最多 24 条，满了先由本人决定合并或撤回哪条。工具会把读到的内容交给所用模型，宿主可能留有对话、工具记录或备份。只记失去上下文也有用的非敏感短句，不录入身份、联系方式、聊天原文或凭据。清空后只保留不含个人内容的随机版本号，用来拒绝旧的写入请求。写入过程中突然退出，未写完的临时文件会在下一次获准更新或清空时清理。忘掉仅影响本目录内的记录，不能清除过往对话、备份或已经导出的文字。用过的目录不要整包拿去分享。
+
+只有专用目录带空标记 `.laojun-workspace`。个人资料不写进技能目录，也不能在 Git 工程里启用。没有写权限或未确认保存成功时，以当前对话为准。不要挪动已用目录里的隐藏文件。发给别人时用最初的空白包。
+
+维护者可在仓库中运行 `python3 -B scripts/build_views.py` 重建两份下载文件。
+
+## 文件打不开时
+
+- 手机聊天工具无法读取附件，换用支持文本附件的工具。不要把下载文件的第一段当成全文。
+- 电脑找不到编导，检查自己有没有打开压缩包里面的完整目录。只拖出说明文件会漏掉技能正文。请重新完整解压到新位置，不要覆盖原来的个人记录。
+- 电脑无法保存时先用本次对话继续。不要把旧目录或私人记录上传分享。如果只用普通聊天工具，请用 TXT。
+
+## 从旧版更新
+
+已经在用个人编导文件夹时，先把新版解压到新位置，不要覆盖旧目录或把整个文件夹传给别人。也可以先让老君把你确认过的偏好整理成几句话，在新目录里说明哪些要留下。
+
+原来通过命令行安装八个技能的用户，备份自行改过的内容后，可用原命令更新。需要 Node.js。使用上面的单技能包时不用重复安装。
 
 ```bash
 npx -y skills add liuhaisi2026212-maker/taishang-laojun -g --all
 ```
 
-`-g` 表示装到用户目录，所有项目都能用；`--all` 表示八个技能一起装，它们互相引用，缺一个会影响使用。需要电脑上装有 Node.js。装好后对智能体说“用炼丹炉……”即可。
+## 工具官方说明
 
-## Codex：先用完整项目
+[WorkBuddy 上传技能](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [豆包工作导入本地技能](https://www.feishu.cn/content/article/7677519271848610746) · [DeepSeek Harness 技能目录](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.zh.md) · [反重力项目技能](https://antigravity.google/docs/skills/) · [Hermes 技能库](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [OpenClaw](https://docs.openclaw.ai/agent)
 
-将解压得到的完整文件夹或克隆的整个仓库作为项目打开，输入“使用炼丹炉，我想拍视频但不知道拍什么”。根目录 AGENTS.md 指向总入口。已有稿件可直接给稿并说只改标题。
-
-需要安装到其他项目时，把 `skills/` **下面的八个子文件夹**一并放进宿主配置的技能目录，保持八个文件夹为同级。每个文件夹中的 references 也必须一起保留；不要再套一层 skills 文件夹。不得覆盖已有同名自定义版本，先备份。只装总入口不够完整使用。
-
-## Claude Code
-
-在当前修复版完整仓库中可先用本地方式（无需上传）：
-
-```sh
-claude plugin marketplace add .
-claude plugin install taishang-laojun@taishang-laojun
-```
-
-仓库发布本修复版后，远程方式为：
-
-```sh
-claude plugin marketplace add liuhaisi2026212-maker/taishang-laojun
-claude plugin install taishang-laojun@taishang-laojun
-```
-
-也可把八个子文件夹复制到 Claude Code 配置的 skills 目录。完整项目使用 CLAUDE.md 入口，不能假设它自动读取 AGENTS.md。
-
-参考：[Claude marketplace 文档](https://code.claude.com/docs/en/plugin-marketplaces)。本地结构校验命令：`claude plugin validate .claude-plugin/marketplace.json` 和 `claude plugin validate .claude-plugin/plugin.json`。结构通过不等于真实宿主使用验收。
-
-## 豆包、WorkBuddy、Grok 等
-
-本版不声称这些客户端自动发现技能的路径已实测。若客户端明确支持导入 Skills，按其说明导入全部八个目录并检查能否读取引用文件；没有这个能力时，用下一节的 Bot 版。不得仅凭生成了三个选题判断安装成功。
-
-## 只想给一个智能体一份文件
-
-使用 `bot-prompt/liuye-bot-prompt.md`。它包含总入口、炉心、推理示范、七个模块和全部参考正文，不依赖仓库文件。设定框装不下时，把 `bot-prompt/liuye-bot-lite.md`（创作陪练、精选判断、原话、两段故事与个人取舍）放进足够长的设定框。需要完整访谈、七个专项模块或检查细则时另附完整版。若仍装不下，保持文件完整，改用支持读取附件的工具。粘贴到支持的系统提示词位置，或作为参考文件附上并明确要求按它工作。宿主若截断长度、不能遵循文件或不支持持久上下文，效果可能受限；普通附件不等于系统级安装。
-
-## 如果出来的稿子明显不守规则
-
-比如编了“我做了二十年”这类你没提供过的经历、写成一篇五个小标题的长文、满篇破折号，多半是平台没有完整读进这份文件，而是按它自己的写作习惯出了稿。可以这样处理：
-
-- 把 Bot 精简版放进智能体的设定（人设）里，完整版作为知识库附件；
-- 或者把 Bot 文件开头“先读这六条”整段复制到对话的第一条消息里；
-- 出稿前先口述一段你自己的真事，让它在你的原话上改。
-
-WorkBuddy 等平台尚未实测，有人反馈过这类情况。
-
-## 验证是否可用
-
-- 新手无材料：先问一个容易回答的具体问题，聊出一件事后由智能体先总结、先推荐，不虚构经历。
-- 给一条参考：智能体直接给出“借 / 调整后试拍 / 暂不适合”的结论和理由，而不是反问一串定位问题。
-- 给定稿件只改一个标题：只做该任务，不强制重访谈。
-- 提供素材要求完整稿：返回正文，不在开炉与回炉间来回转交。
-- 核对智能体实际读取的技能与引用文件；有缺失就补包，不用猜测性内容掩盖。
-
-本地自动检查运行 `python3 scripts/check_package.py`；当前测试范围见 `docs/validation.md`。语料、个人底味不需要上传本仓库。
-
-## 许可
-
-本体沿用 CC BY-NC 4.0，第三方部分见相应声明。涉及收费客户服务或其他商业用途时，不能把本指南当额外授权；需按许可与权利人明确授权判断。输出内容的权利和使用场景另行判断。
+[许可](../LICENSE) · [第三方说明](../THIRD-PARTY-NOTICES.md)

@@ -3,56 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>太上老君 · 你的 AI 短视频编导｜柳爷不迷糊</title>
-<meta name="description" content="发来一段口播，看看观众可能在哪一句划走。复制太上老君到常用 AI，陪你做短视频选题、写脚本、改开头和复盘。">
-<meta property="og:title" content="说到哪一句，观众就划走了？｜太上老君">
-<meta property="og:description" content="拿一段口播来，一起改一句。手机可复制，电脑可安装。">
+<title>太上老君 · 你的 AI 短视频编导和操盘手｜柳爷不迷糊</title>
+<meta name="description" content="把你最想讲、又怕没人看的那件事告诉太上老君。它会帮你判断值不值得拍，找出陌生人愿意听下去的第一句话。发完把观众的反应告诉它，看看下一条最该改哪儿。">
+<meta property="og:title" content="太上老君 · 你的 AI 短视频编导和操盘手">
+<meta property="og:description" content="辛苦拍了一整天，别人一秒就划走了？把你最想讲、又怕没人看的那件事告诉太上老君。它会帮你判断值不值得拍，找出陌生人愿意听下去的第一句话。发完把观众的反应告诉它，看看下一条最该改哪儿。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://liuhaisi2026212-maker.github.io/taishang-laojun/start/share.png">
 <meta property="og:url" content="https://liuhaisi2026212-maker.github.io/taishang-laojun/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="start/director.svg" type="image/svg+xml">
 <link rel="stylesheet" href="start/site.css">
-<script defer src="start/site.js"></script>
 </head>
 <body>
-<header><strong>太上老君</strong><nav><a href="mindmap/preview.html">创作全景图</a><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun">GitHub ↗</a></nav></header>
+<header>
+<div class="brand">太上老君</div><span>柳爷不迷糊 · v1.1.0</span>
+</header>
 <main>
 <section class="hero">
-<div><p class="caption">柳爷不迷糊　/　AI 短视频编导</p>
-<h1>说到哪一句，<br>观众就<em>划走了</em>？</h1></div>
-<img width="490" height="490" src="start/director.svg" alt="拿着场记板的太上老君">
-</section>
-<section class="launch">
-<h2>带到你常用的 AI 里试试</h2>
-<p>选个开场，复制后粘到新对话里发送。这里不收稿，也不调用模型。</p>
-<div id="controls" hidden>
-<div class="options" role="group" aria-label="选择第一问">
-<button class="choice" aria-pressed="true" data-mode="mine">我有稿子</button>
-<button class="choice" aria-pressed="false" data-mode="case">拿卤肉摊试试</button>
+<div>
+<p class="role">你的 AI 短视频编导和操盘手</p>
+<h1>辛苦拍了一整天，<br>别人<em>一秒</em>就划走了？</h1>
 </div>
-<p id="question"></p>
-<button id="copy" disabled>正在读取精简版…</button>
-<div role="status" id="status"></div>
-<label hidden id="manual">长按或全选下方文字，手动复制<textarea readonly rows="4"></textarea></label>
+<img src="start/director.svg" alt="拿着场记板的太上老君" width="490" height="490">
+</section>
+<p class="intro">把你最想讲、又怕没人看的那件事告诉太上老君。它会帮你判断值不值得拍，找出陌生人愿意听下去的第一句话。发完把观众的反应告诉它，看看下一条最该改哪儿。</p>
+<figure>
+<figcaption>柳爷说</figcaption>
+<blockquote>太上老君是一个编导、一个操盘手，他拥有对流量的敏感度，对热点的洞察力，知道什么方向是错的，知道怎么思考是对的。知道开头你想表达的内容怎么改的让大家感兴趣看下去，知道如何获取点赞收藏和关注，知道怎么设计可以变现，知道什么赛道的底层逻辑是什么，知道你的视频出问题到底是卡在哪一步了。</blockquote>
+</figure>
+<section class="downloads" aria-label="直接下载">
+<div>
+<a class="download" href="start/太上老君.txt" download="太上老君.txt"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>手机下载<span>TXT ↓</span></a>
+<p>手机和电脑都能用。把 TXT 发给能读附件的 AI，说“请按这份文件当我的短视频编导”。换对话要重发。若点开是正文，先存到「文件」。</p>
 </div>
-<p class="alt"><a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/releases/latest/download/liuye-bot-lite.md">下载精简版</a> 后不用打开，直接作为附件发给支持读文件的 AI，说“请按文件陪我改稿”。<br>想装到电脑上？<a href="#install">看 Codex 和 Claude Code 用法 ↓</a></p>
-</section>
-<section class="example">
-<p class="caption">改稿示范　/　模拟情境下的回答节选</p>
-<h2>教人摆摊赚钱，第一句怎么说？</h2>
-<p>假设快收摊了，镜头对着一锅没卖完的卤肉。</p>
-<blockquote>“马上要收摊了，这锅卤肉还剩这么多。换成你，打折卖，还是原价接着等？”</blockquote>
-<p>当他开始替你琢磨这锅肉该怎么卖的时候，你这堂经营课，其实已经开始了。</p>
-<a href="https://github.com/liuhaisi2026212-maker/taishang-laojun#三轮改稿">接着看它怎样听懂你的口吻 →</a>
-</section>
-<section class="install" id="install">
-<h2>装到 Codex 或 Claude Code</h2>
-<p>电脑装好 Node.js 后，在终端运行。会为当前用户安装全部八个技能，已有同名修改请先备份。</p>
-<pre><code>npx -y skills add liuhaisi2026212-maker/taishang-laojun -g --all</code></pre>
-<p>装好后，把原稿贴过去，说“用太上老君，只改第一句，后面都别动”。</p>
-<a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/blob/main/docs/install-guide.md">完整安装说明</a>　<a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/releases">下载 ZIP / 完整 Bot</a>
+<div>
+<a class="download desktop" href="start/太上老君-电脑版.zip" download="太上老君-电脑版.zip"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>电脑下载<span>ZIP ↓</span></a>
+<p>完整解压，找到「太上老君-个人编导」。下面按工具列出了用法。想让老君记住偏好，打开包里的「使用前先读」。</p>
+</div>
+<ul aria-label="电脑工具用法">
+<li><strong>Codex、反重力（Antigravity）、DeepSeek Harness（dsh）</strong>在这个文件夹里开始对话。</li>
+<li><strong>WorkBuddy、豆包工作</strong>导入本地技能。能选 ZIP 时，选「太上老君技能.zip」。</li>
+<li><strong>Hermes Agent（爱马仕）、Claude Code、OpenClaw</strong>按包内说明放入技能目录。</li>
+</ul>
 </section>
 </main>
-<footer>柳爷不迷糊 · <a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/blob/main/LICENSE">CC BY-NC 4.0</a> · <a href="https://github.com/liuhaisi2026212-maker/taishang-laojun/blob/main/THIRD-PARTY-NOTICES.md">第三方声明</a></footer>
-</body></html>
+<footer>柳爷不迷糊　·　CC BY-NC 4.0</footer>
+</body>
+</html>

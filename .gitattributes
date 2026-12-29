@@ -4,3 +4,11 @@
 *.py linguist-detectable=false
 *.html linguist-detectable=false
 *.svg linguist-detectable=false
+
+LICENSE text eol=lf
+*.zip binary
+*.txt text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.svg text eol=lf

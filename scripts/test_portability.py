@@ -69,7 +69,7 @@ class PortabilityTests(unittest.TestCase):
         )
         for name in ['skills/taishang-laojun/references/core-mind.md', *build_views.GENERATED]:
             with self.subTest(path=name):
-                view = (build_views.ROOT / name).read_text(encoding='utf-8')
+                view = self.read_view(name)
                 self.assertEqual(view.count('## 柳爷的思考与表达'), 1)
                 section = view.split('## 柳爷的思考与表达')[1].split('### 从一个案例提炼')[0]
                 lines = [line[2:] for line in section.splitlines() if line.startswith('> ')]
@@ -89,7 +89,7 @@ class PortabilityTests(unittest.TestCase):
         expected = "0b377cd4166b9e73f8f450be9372fa456dadbc87dd38f679737d764e13f098ba"
         for name in ['skills/taishang-laojun/references/core-mind.md', *build_views.GENERATED]:
             with self.subTest(path=name):
-                view = (build_views.ROOT / name).read_text(encoding='utf-8')
+                view = self.read_view(name)
                 section = view.split('## 柳爷的思考与表达')[1].split('### 从一个案例提炼')[0]
                 lines = [line[2:] for line in section.splitlines() if line.startswith('> ')]
                 additions = (
@@ -112,6 +112,25 @@ class PortabilityTests(unittest.TestCase):
         for phrase in ('没有贴切的就不引', '不硬套原故事', '只要作品时不附档案', '换对话可由本人贴回'):
             self.assertIn(phrase, view, msg=phrase)
 
+    def test_phone_copy_keeps_the_business_section(self):
+        src = build_views.ROOT / 'skills/taishang-laojun/references/creator-coach.md'
+        raw = build_views.body(src)
+        section = raw[raw.index('## 想用内容带来生意时'):raw.index('## 陪着复盘')].strip()
+        self.assertIn('来源不明、老客续单分开算', section)
+        self.assertIn('不猜他嫌贵', section)
+        for target in ('bot-prompt/liuye-bot-lite.md', 'bot-prompt/liuye-bot-prompt.md',
+                       'docs/start/lite.txt'):
+            content = (build_views.ROOT / target).read_text(encoding='utf-8')
+            self.assertEqual(content.count(section), 1, target)
+        self.assertEqual((build_views.ROOT / 'docs/start/lite.txt').read_bytes(),
+                         (build_views.ROOT / 'bot-prompt/liuye-bot-lite.md').read_bytes())
+
+        self.assertEqual(self.read_view('docs/start/太上老君.txt'),
+                         self.read_view('bot-prompt/liuye-bot-lite.md'))
+
+    def read_view(self, name):
+        return (build_views.ROOT / name).read_text(encoding='utf-8')
+
     def test_windows_links_match_published_views(self):
         expected = (build_views.ROOT / 'docs/formulas.md').read_text(encoding='utf-8')
         with patch('os.path.relpath', ntpath.relpath):
@@ -124,6 +143,9 @@ class PortabilityTests(unittest.TestCase):
         def gbk_open(path, mode='r', buffering=-1, encoding=None, errors=None, newline=None):
             if 'b' not in mode and encoding is None:
                 encoding = 'gbk'
+            # Reproduce Windows text writes on systems that default to LF.
+            if 'b' not in mode and 'w' in mode and newline is None:
+                newline = '\r\n'
             return original_open(path, mode, buffering, encoding, errors, newline)
 
         with tempfile.TemporaryDirectory() as directory:
